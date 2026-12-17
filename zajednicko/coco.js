@@ -167,7 +167,9 @@ function konfigurator(el) {
     el.querySelectorAll('[data-korak]').forEach(b => { const n = +b.dataset.korak; b.setAttribute('aria-current', n === korak ? 'step' : 'false'); b.classList.toggle('gotov', n < korak); });
     el.querySelector('[data-nazad]').disabled = korak === 0;
     el.querySelector('[data-dalje]').textContent = korak === KORACI.length - 1 ? 'Pogledaj porudžbinu' : 'Dalje: ' + KORACI[korak + 1].toLowerCase();
-    el.querySelector('[data-korak="' + korak + '"]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    // pomera se samo traka sa koracima, nikad cela strana (inače strana sama skoči pri otvaranju)
+    const dug = el.querySelector('[data-korak="' + korak + '"]'), traka = dug?.parentElement;
+    if (traka) { const a = dug.getBoundingClientRect(), b = traka.getBoundingClientRect(); traka.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior: skrol ? 'smooth' : 'auto' }); }
     if (skrol && matchMedia('(max-width: 760px)').matches) { const r = el.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .4) scrollTo({ top: scrollY + r.top - 70, behavior: 'smooth' }); }
   };
   el.addEventListener('click', e => {
