@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coco slatko · Izlog</title>
+<meta name="claude:search" content="Prototip sajta za domaću radionicu torti Coco slatko, smeo i moderan: tamna čokolada, krupna zbijena slova i blokovi jakih boja, a na telefonu traka sa karticama kao u aplikaciji. Ima nedeljnu ponudu, konfigurator torte sa cenom i tacnu za slavu.">
+<meta name="description" content="Domaće torte, kolači i slatke i slane poslastice. Sve što zamislite, s ljubavlju pripremamo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1610">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Great+Vibes&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Coco slatko","description":"Domaće torte, kolači i slatke i slane poslastice. Sve što zamislite, s ljubavlju pripremamo.","sameAs":["https://www.instagram.com/coco.slatko/"],"servesCuisine":"Torte i poslastice","makesOffer":[{"@type":"Offer","name":"Torta po želji","price":1500,"priceCurrency":"RSD","unitText":"kg"},{"@type":"Offer","name":"Čizkejk","price":1800,"priceCurrency":"RSD","unitText":"kg"}]}</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(44px,7vw,104px);padding-inline:max(5vw,16px)}
+.unutra{max-width:1240px;margin-inline:auto}
+.zrno{width:1em;height:1em}
+.ikona{width:20px;height:20px;flex:none}
+.logo{display:inline-flex;align-items:center;gap:.45em;text-decoration:none;line-height:.86;font-size:22px}
+.logo .zrno{width:1.5em;height:1.5em}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;background:var(--dugme);color:var(--dugme-tekst)}
+.dugme.tiho{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+/* konfigurator */
+.kf{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.kf-slika{position:sticky;top:90px}
+.kf-crtez svg{width:100%;height:auto;display:block}
+.kf-crtez svg *{transition:fill .35s}
+.kf-cena{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;justify-content:center;margin-top:4px}
+.kf-cena b{font-size:clamp(30px,4vw,44px);line-height:1}
+.kf-izbor fieldset{border:0;margin:0 0 18px;padding:0}
+.kf-izbor legend{font-weight:700;margin-bottom:8px;padding:0}
+.kf-izbor legend output{font-weight:400;margin-left:6px}
+.pils{display:flex;flex-wrap:wrap;gap:8px}
+.pil{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:999px;background:var(--pil);cursor:pointer;font-size:15px;line-height:1.2}
+.pil input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pil:has(input:checked){background:var(--pil-izabran);color:var(--pil-izabran-tekst)}
+.pil:has(input:focus-visible){outline:3px solid var(--fokus);outline-offset:2px}
+.pil i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+input[type=range]{width:100%;accent-color:var(--akcenat);height:44px}
+.kf-skala{display:flex;justify-content:space-between;font-size:13px;opacity:.75;margin-top:-6px}
+.kf-dva{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.polje{display:grid;gap:6px;font-weight:700}
+.polje input{font:inherit;font-size:16px;font-weight:400;min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--linija);background:var(--polje);color:inherit}
+.poruka{margin-top:8px}
+.poruka pre{white-space:pre-wrap;font:15px/1.55 var(--pismo-tekst);margin:0 0 14px;padding:18px 20px;border-radius:18px;background:var(--polje);border:1.5px dashed var(--linija)}
+.poruka-dugmad{display:flex;flex-wrap:wrap;gap:10px}
+.status{font-size:14px;opacity:.8;margin:10px 0 0}
+.kf-koraci,.kf-dalje{display:none}
+.kf-savet{font-size:14px;opacity:.75;margin:8px 0 0}
+.polje small{font-weight:400;opacity:.7;font-size:13px;margin-left:6px}
+.kf-gosti{display:flex;align-items:center;gap:10px}
+.kf-gosti button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--pil);color:inherit;font:inherit;font-size:22px;cursor:pointer}
+.kf-crtez.skok svg{animation:skok .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes skok{from{transform:scale(.965) translateY(4px)}to{transform:none}}
+.kf-crtez .parce{filter:drop-shadow(0 3px 2px rgba(0,0,0,.12))}
+/* kutija */
+.kt-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.kt-red{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 18px;border-radius:18px;background:var(--kartica)}
+.kt-red b{display:block}
+.kt-red small{opacity:.75;font-size:14px}
+.kt-broj{display:flex;align-items:center;gap:4px}
+.kt-broj button{width:44px;height:44px;border-radius:50%;border:0;font:inherit;font-size:22px;line-height:1;cursor:pointer;background:var(--pil);color:inherit}
+.kt-broj output{min-width:2.4ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.kt-zbir{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:16px}
+.kt-zbir b{font-size:28px}
+.kt-zbir small{flex-basis:100%;opacity:.75;font-size:14px}
+/* traka na telefonu */
+.traka{display:none}
+@media (max-width:760px){
+  .kf{grid-template-columns:minmax(0,1fr);gap:12px}
+  .kf-slika{position:sticky;top:var(--vrh,62px);z-index:6;background:var(--kf-pozadina,var(--polje));border-radius:0 0 26px 26px;padding:4px 12px 10px;margin-inline:-4px;box-shadow:0 14px 24px -22px rgba(0,0,0,.6)}
+  .kf-crtez svg{max-height:min(26vh,210px);width:auto;margin-inline:auto}
+  .kf-cena{margin-top:0;gap:2px 12px}
+  .kf-cena b{font-size:32px}
+  .kf-cena span{font-size:14px}
+  .kf-koraci{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -4px 14px;padding:2px 4px 6px;scrollbar-width:none}
+  .kf-koraci::-webkit-scrollbar{display:none}
+  .kf-koraci button{flex:none;scroll-snap-align:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px 6px 6px;border-radius:999px;border:0;background:var(--pil);color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer;opacity:.7}
+  .kf-koraci i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;font-size:13px;background:rgba(127,127,127,.18)}
+  .kf-koraci .gotov{opacity:.9}
+  .kf-koraci .gotov i{background:var(--akcenat);color:#fff}
+  .kf-koraci [aria-current=step]{background:var(--pil-izabran);color:var(--pil-izabran-tekst);opacity:1}
+  .kf-izbor [data-k]:not(.aktivan){display:none}
+  .kf-izbor [data-k].aktivan{animation:ulaz .25s ease-out}
+  @keyframes ulaz{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+  .kf-izbor .pils{gap:8px}
+  .kf-izbor .pil{min-height:46px;font-size:16px}
+  .kf-dalje{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+  .kf-dalje .dugme{flex:1}
+  .kf-dalje .dugme[data-dalje]{flex:2}
+  .kf-dalje .dugme:disabled{opacity:.35}
+  .poruka pre{font-size:14px;max-height:220px;overflow:auto}
+  .traka{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;gap:8px;padding:8px;border-radius:999px;background:var(--traka);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .traka .dugme{flex:1;min-height:48px;padding:10px 16px;white-space:nowrap;font-size:15px}
+  .traka .dugme.tiho{flex:none;width:52px;padding:0}
+  body{padding-bottom:84px}
+}
+
+:root{--vrh:70px;--kf-pozadina:var(--roze);color-scheme:dark;--bg:#2a1610;--bg2:#3a2017;--krem:#f7e8d3;--narandza:#ff8a1f;--roze:#ff9ec0;--menta:#9fe0c9;--zuta:#ffd34d;
+ --akcenat:var(--narandza);--fokus:var(--zuta);--dugme:var(--narandza);--dugme-tekst:#2a1610;
+ --pil:rgba(42,22,16,.08);--pil-izabran:#2a1610;--pil-izabran-tekst:var(--krem);--polje:#fff;--linija:rgba(42,22,16,.3);--kartica:rgba(255,255,255,.55);--traka:#1c0e0a;
+ --pismo-tekst:'Archivo',system-ui,sans-serif}
+body{background:var(--bg);color:var(--krem);font:17px/1.55 'Archivo',system-ui,sans-serif}
+h1,h2,h3{font-family:'Archivo',system-ui,sans-serif;font-stretch:62%;font-weight:800;line-height:.92;margin:0;text-transform:uppercase}
+h2{font-size:clamp(52px,8vw,112px)}
+.traka-vesti{background:var(--narandza);color:#2a1610;overflow:hidden;white-space:nowrap;font-weight:700;font-size:15px}
+.traka-vesti div{display:inline-block;padding:9px 0;animation:tece 30s linear infinite}
+.traka-vesti span{margin-right:2.2em}
+@keyframes tece{to{transform:translateX(-50%)}}
+.logo{font-family:'Archivo',sans-serif;font-stretch:75%;font-weight:800;font-size:23px;text-transform:lowercase;color:var(--krem)}
+.logo .zrno{color:var(--narandza)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px)}
+header .unutra{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px max(5vw,16px)}
+.meni{display:flex;gap:4px;font-weight:600;font-size:15px}
+.meni a{text-decoration:none;padding:10px 14px;border-radius:999px}
+.meni a:hover{background:var(--bg2)}
+/* prvi ekran */
+.prvi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,60px);align-items:center}
+.prvi h1{font-size:clamp(96px,17vw,240px);color:var(--krem);letter-spacing:-.01em}
+.prvi h1 span{display:block;color:var(--narandza)}
+.prvi p{font-size:clamp(18px,1.6vw,21px);max-width:40ch;margin:22px 0 26px;opacity:.9}
+.cinjenice{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.cinjenice span{border:1.5px solid rgba(247,232,211,.35);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.cinjenice b{color:var(--narandza)}
+.dugmad{display:flex;flex-wrap:wrap;gap:12px}
+.slaga{position:relative;aspect-ratio:1/1.08}
+.slaga figure{position:absolute;margin:0;width:62%;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:8px solid var(--krem);transition:transform .4s}
+.slaga figure img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.slaga figure:nth-child(1){left:0;top:8%;transform:rotate(-7deg)}
+.slaga figure:nth-child(2){right:0;top:0;transform:rotate(6deg);z-index:2}
+.slaga figure:nth-child(3){left:20%;bottom:0;transform:rotate(-1deg);z-index:3;width:56%}
+.slaga figure:hover{transform:rotate(0) scale(1.03);z-index:4}
+.znak{position:absolute;z-index:5;display:grid;place-items:center;text-align:center;width:116px;height:116px;border-radius:50%;background:var(--roze);color:#2a1610;font-weight:800;font-stretch:75%;line-height:1;font-size:15px;transform:rotate(-12deg);right:4%;bottom:14%}
+.znak b{display:block;font-size:31px}
+/* ove nedelje */
+.ned{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ned div{border-radius:30px;padding:24px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;color:#2a1610}
+.ned b{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(32px,3.2vw,44px);line-height:.95}
+.ned small{font-weight:600;font-size:15px}
+.ned .oznaka{align-self:start;background:#2a1610;color:var(--krem);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.glava{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:clamp(24px,3vw,40px)}
+.glava p{max-width:42ch;margin:0;opacity:.85}
+.primer{font-size:13px;opacity:.7;margin-top:14px}
+/* konfigurator: svetla ploca u tamnoj strani */
+.ploca{background:var(--krem);color:#2a1610;border-radius:clamp(28px,4vw,48px);padding:clamp(20px,4vw,48px)}
+.ploca h2{color:#2a1610}
+.kf-slika{background:var(--roze);border-radius:30px;padding:12px 10px 20px}
+.kf-cena b{font-stretch:62%;font-weight:800;font-size:clamp(44px,5vw,64px)}
+.ploca .poruka pre{background:#fff}
+.ploca .dugme.tiho{color:#2a1610}
+/* slava */
+.slava{background:var(--narandza);color:#2a1610}
+.slava h2{color:#2a1610}
+.slava .kt-red{background:rgba(255,255,255,.6)}
+.slava .kt-broj button{background:#2a1610;color:var(--krem)}
+/* slatko i slano */
+.ss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ss div{background:var(--bg2);border-radius:30px;padding:clamp(20px,3vw,36px)}
+.ss h3{font-size:clamp(40px,4.4vw,60px);color:var(--menta);margin-bottom:12px}
+.ss div+div h3{color:var(--zuta)}
+.ss ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.ss li{background:rgba(247,232,211,.1);border-radius:999px;padding:10px 18px;font-weight:600}
+/* kako */
+.koraci{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.korak{border-radius:30px;padding:26px;color:#2a1610}
+.korak:nth-child(1){background:var(--menta)}.korak:nth-child(2){background:var(--roze)}.korak:nth-child(3){background:var(--zuta)}
+.korak h3{font-size:clamp(34px,3.4vw,46px);margin-bottom:10px}
+.korak p{margin:0;font-weight:500}
+/* pitanja */
+.pitanja{display:grid;gap:10px}
+details{background:var(--bg2);border-radius:24px;padding:4px 24px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;font-weight:700;font-size:19px}
+summary::after{content:'+';font-size:28px;color:var(--narandza)}
+details[open] summary::after{content:'−'}
+details p{margin:0 0 20px;opacity:.85;max-width:70ch}
+footer{background:#1c0e0a}
+footer .velik{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(80px,17vw,250px);line-height:.85;color:var(--narandza)}
+footer p{opacity:.75;font-size:14px;max-width:70ch}
+.tabovi{display:none}
+@media (max-width:900px){.ned{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+ .meni{display:none}
+ .prvi,.ss,.koraci{grid-template-columns:minmax(0,1fr)}
+ .prvi h1{font-size:clamp(78px,25vw,130px)}
+ .slaga{order:-1;max-width:min(300px,76vw);aspect-ratio:1/.92;width:100%;margin-inline:auto}
+ .slaga figure{border-width:5px;border-radius:20px}
+ .znak{width:92px;height:92px;font-size:13px}.znak b{font-size:25px}
+ .prvi p{margin:14px 0 18px}
+ .ploca{padding:14px;border-radius:28px;margin-inline:-6px}
+ .ploca .glava{margin-bottom:14px}
+ .kf-slika{border-radius:0 0 24px 24px}
+ .ned{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ .ned div{min-height:180px;padding:18px;border-radius:24px}
+ .ned b{font-size:30px}
+ .traka{display:none}
+ .tabovi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:#1c0e0a;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(247,232,211,.12)}
+ .tabovi a{display:grid;justify-items:center;gap:2px;text-decoration:none;font-size:12px;font-weight:600;padding:6px 0;min-height:52px;border-radius:16px;color:rgba(247,232,211,.8)}
+ .tabovi svg{width:24px;height:24px}
+ .tabovi a.glavni{background:var(--narandza);color:#2a1610}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sr_RS">
+<meta property="og:site_name" content="Coco slatko, predlog sajta">
+<meta property="og:title" content="Coco slatko · Izlog">
+<meta property="og:description" content="Domaće torte, kolači i slatke i slane poslastice. Sve što zamislite, s ljubavlju pripremamo.">
+<meta property="og:url" content="https://dusanpauckovic-design.github.io/coco-slatko-predlozi/3-izlog/">
+<meta property="og:image" content="https://dusanpauckovic-design.github.io/coco-slatko-predlozi/zajednicko/deljenje-3-izlog.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body id="vrh">
+<div class="traka-vesti" aria-hidden="true"><div><span>Domaće ●</span><span>Sveže ●</span><span>Po porudžbini ●</span><span>Torta 1500 din/kg ●</span><span>Čizkejk 1800 din/kg ●</span><span>Slano i slatko za slavu ●</span><span>Porudžbine u porukama na Instagramu ●</span><span>Domaće ●</span><span>Sveže ●</span><span>Po porudžbini ●</span><span>Torta 1500 din/kg ●</span><span>Čizkejk 1800 din/kg ●</span><span>Slano i slatko za slavu ●</span><span>Porudžbine u porukama na Instagramu ●</span></div></div>
+<header><div class="unutra"><a class="logo" href="#vrh" aria-label="Coco slatko, početak"><svg class="zrno " viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 4c7 4 9 12 7 20-1.6 6-4 10-7 12-3-2-5.4-6-7-12-2-8 0-16 7-20z" fill="currentColor" fill-opacity=".12"/><path d="M20 5c-2 9-2 21 0 30M15.5 8c-1 8 0 18 2.5 24M24.5 8c1 8 0 18-2.5 24"/><path d="M27 9c4-4 9-4 10-3-1 4-5 7-10 6" fill="currentColor" fill-opacity=".12"/><path d="M28 10.5c3-.8 5.5-2.2 7.5-4"/></g></svg><span>coco<br>slatko</span></a><nav class="meni" aria-label="Glavni meni"><a href="#torte">Torte</a><a href="#napravi">Napravi tortu</a><a href="#slava">Za slavu</a><a href="#kako">Kako poručiti</a><a href="#pitanja">Pitanja</a></nav><a class="dugme" href="#napravi">Poruči tortu</a></div></header>
+<main>
+<section class="band"><div class="unutra prvi">
+  <div>
+    <h1>Coco <span>slatko</span></h1>
+    <p>Domaće torte, kolači i slatke i slane poslastice. Sve što zamislite, s ljubavlju pripremamo.</p>
+    <div class="cinjenice"><span>Torta <b>1500 din/kg</b></span><span>Čizkejk <b>1800 din/kg</b></span><span>Slano i slatko <b>za slavu</b></span></div>
+    <div class="dugmad"><a class="dugme" href="#napravi">Napravi svoju tortu</a><a class="dugme tiho" href="https://www.instagram.com/coco.slatko/"><svg viewBox="0 0 24 24" aria-hidden="true" class="ikona"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><span>@coco.slatko</span></a></div>
+  </div>
+  <div class="slaga"><figure><img class="" src="../zajednicko/ruze-1200.jpg" srcset="../zajednicko/ruze-640.jpg 640w, ../zajednicko/ruze-1200.jpg 1200w" sizes="(max-width: 760px) 60vw, 28vw" alt="Čoko Moko sa ružama" loading="lazy" decoding="async"></figure><figure><img class="" src="../zajednicko/narandza-1200.jpg" srcset="../zajednicko/narandza-640.jpg 640w, ../zajednicko/narandza-1200.jpg 1200w" sizes="(max-width: 760px) 60vw, 28vw" alt="Čizkejk od narandže" fetchpriority="high" decoding="async"></figure><figure><img class="" src="../zajednicko/lesnik-1200.jpg" srcset="../zajednicko/lesnik-640.jpg 640w, ../zajednicko/lesnik-1200.jpg 1200w" sizes="(max-width: 760px) 60vw, 28vw" alt="Čizkejk lešnik i mlečna čokolada" loading="lazy" decoding="async"></figure><div class="znak"><span>od<b>1500</b>din/kg</span></div></div>
+</div></section>
+
+<section class="band" id="torte" style="padding-top:0"><div class="unutra">
+  <div class="glava"><h2>Ove nedelje</h2><p>Šta je sveže iz naše kuhinje ove nedelje. Lista se menja, pa navratite opet.</p></div>
+  <div class="ned"><div style="background:var(--narandza)"><span class="oznaka">Novo</span><div style="padding:0;min-height:0"><b>Čizkejk od narandže</b><br><small>ceo ili parče</small></div></div><div style="background:var(--roze)"><span class="oznaka">Ove nedelje</span><div style="padding:0;min-height:0"><b>Mafini sa malinom</b><br><small>6 ili 12 komada</small></div></div><div style="background:var(--zuta)"><span class="oznaka">Ove nedelje</span><div style="padding:0;min-height:0"><b>Slane kiflice</b><br><small>tacna od 30 komada</small></div></div><div style="background:var(--menta)"><span class="oznaka">Ove nedelje</span><div style="padding:0;min-height:0"><b>Popsi za rođendan</b><br><small>u bojama proslave</small></div></div></div>
+  <p class="primer">Primer: ovu listu Coco slatko menja sam, svake nedelje.</p>
+</div></section>
+
+<section class="band" id="napravi" style="padding-top:0"><div class="unutra ploca">
+  <div class="glava"><h2>Napravi svoju tortu</h2><p>Izaberi fil, glazuru i dekoraciju i kreiraj tortu po svom ukusu. Cena se računa odmah.</p></div>
+  <div class="kf" data-konfigurator></div><div class="poruka" data-blok>
+  <pre data-poruka aria-live="polite"></pre>
+  <div class="poruka-dugmad"><a class="dugme" data-posalji href="https://ig.me/m/coco.slatko"><svg viewBox="0 0 24 24" aria-hidden="true" class="ikona"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><span>Pošalji poruku na Instagramu</span></a><button type="button" class="dugme tiho" data-kopiraj>Kopiraj tekst</button><button type="button" class="dugme tiho" data-podeli>Pošalji nekom da pogleda</button></div>
+  <p class="status" data-status>Porudžbine primamo u porukama na Instagramu. Sajt samo složi poruku umesto vas.</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="unutra ss">
+  <div><h3>Slatko</h3><ul><li>Slatke kiflice</li><li>Krofne</li><li>Mafini</li><li>Popsi</li></ul></div>
+  <div><h3>Slano</h3><ul><li>Slane kiflice, sa raznim punjenjima</li><li>Projice</li></ul></div>
+</div></section>
+
+<section class="band slava" id="slava"><div class="unutra">
+  <div class="glava"><h2>Tacna za slavu</h2><p>Slane kiflice, projice, mafini, krofne. Izaberite koliko komada, sve ide u istu poruku sa tortom.</p></div>
+  <div data-kutija></div>
+</div></section>
+
+<section class="band" id="kako"><div class="unutra">
+  <div class="glava"><h2>Kako poručiti</h2></div>
+  <div class="koraci"><div class="korak"><h3>Složite tortu</h3><p>Izaberite veličinu, fil, glazuru, ukras i natpis. Cena se računa odmah.</p></div><div class="korak"><h3>Pošaljite poruku</h3><p>Sajt složi poruku sa svim detaljima. Jednim dodirom je kopirate i otvorite naš Instagram.</p></div><div class="korak"><h3>Dogovorimo se</h3><p>Potvrdimo detalje, datum i preuzimanje. Torta se pravi baš za vas.</p></div></div>
+</div></section>
+
+<section class="band" id="pitanja" style="padding-top:0"><div class="unutra">
+  <div class="glava"><h2>Pitanja</h2></div>
+  <div class="pitanja"><details><summary>Koliko torte mi treba?</summary><p>Računajte 1 kg na 8 do 10 parčadi. Konfigurator to preračuna sam kad unesete broj gostiju.</p></details><details><summary>Koliko ranije da poručim?</summary><p>Najbolje nedelju dana ranije, a najkasnije 3 dana pre proslave. Za slave i praznike javite se ranije.</p></details><details><summary>Da li pravite dečje torte sa likovima?</summary><p>Da, dečje torte pravimo po vašoj želji. Pošaljite nam sliku ili ideju u poruci.</p></details><details><summary>Kako se plaća i preuzima?</summary><p>Sve dogovaramo u poruci: datum, preuzimanje ili dostavu, i plaćanje.</p></details><details><summary>Alergije i posebni zahtevi?</summary><p>Napišite nam u poruci. Reći ćemo vam tačno šta je u kojoj torti.</p></details></div>
+</div></section>
+</main>
+<footer class="band"><div class="unutra"><div class="velik">Coco slatko</div><p>Domaće torte, kolači i slatke i slane poslastice. Sve što zamislite, s ljubavlju pripremamo. Porudžbine u porukama na Instagramu: <a href="https://www.instagram.com/coco.slatko/">@coco.slatko</a></p><p>Prototip. Cene torti po kilogramu su sa Instagrama Coco slatko. Filovi, rokovi, cene na komad i „ove nedelje“ su primer dok ih ne potvrde.</p></div></footer>
+<nav class="tabovi" aria-label="Brzi meni"><a href="#torte"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16 M5 20v-7h14v7 M5 15c2 1.4 4 1.4 7 0s5-1.4 7 0 M12 13V9 M12 6.5v-.2"/><path d="M12 4c1 1 1 2 0 2.5-1-.5-1-1.5 0-2.5z"/></g></svg><span>Ponuda</span></a><a href="#napravi"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M5.6 18.4l2.1-2.1 M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></g></svg><span>Napravi</span></a><a href="#slava"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18 M12 8v12 M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></g></svg><span>Za slavu</span></a><a data-posalji href="https://ig.me/m/coco.slatko" class="glavni"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></g></svg><span>Poruči</span></a></nav>
+<script src="../zajednicko/coco.js"></script>
+</body></html>
